@@ -7,4 +7,9 @@ const entry =
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
+const normalizedEntry = entry.trim();
+if (normalizedEntry.length === 0) {
+  throw new Error("entry must not be empty");
+}
+writeFileSync(join(outDir, "entry.txt"), normalizedEntry, "utf8");
+console.log(`Wrote entry.txt (${normalizedEntry.length} chars) to ${outDir}`);
